@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Membuka PanitiaKit...</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body { font-family: sans-serif; text-align: center; padding: 40px; }
+        .loader { border: 8px solid #f3f3f3; border-top: 8px solid #3498db; border-radius: 50%; width: 60px; height: 60px; animation: spin 2s linear infinite; margin: 20px auto; }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+    </style>
+</head>
+<body>
+
+    <h1>Mengarahkan ke Aplikasi PanitiaKit...</h1>
+    <p>Jika aplikasi tidak terbuka secara otomatis, pastikan Anda telah menginstalnya.</p>
+    <div class="loader"></div>
+    <a href="#" id="fallback-link" style="display:none;">Klik di sini jika tidak terjadi apa-apa</a>
+
+    <script>
+        // Fungsi untuk mengekstrak parameter dari URL
+        function getQueryParam(param) {
+            const urlParams = new URLSearchParams(window.location.search);
+            return urlParams.get(param);
+        }
+
+        // Ambil kode undangan dari URL, contoh: .../index.html?code=S-486O1
+        const inviteCode = getQueryParam('code');
+
+        // URL Google Play Store (ganti dengan package name Anda nanti)
+        const playStoreUrl = 'https://play.google.com/store/apps/details?id=com.panitiakit.app'; // GANTI DENGAN PACKAGE NAME ANDA
+
+        if (inviteCode) {
+            // Buat custom scheme link
+            const appLink = 'panitiakit://join/' + inviteCode;
+            const fallbackLink = document.getElementById('fallback-link');
+            fallbackLink.href = appLink;
+
+            // Coba buka aplikasi
+            window.location.href = appLink;
+
+            // Atur fallback: Jika setelah beberapa detik pengguna masih di halaman ini,
+            // berarti aplikasi tidak terinstal. Tampilkan link ke Play Store.
+            setTimeout(function () {
+                // Tampilkan link manual sebagai fallback kedua
+                fallbackLink.innerText = "Buka di Aplikasi";
+                fallbackLink.style.display = 'block';
+
+                // Redirect utama ke Play Store
+                window.location.href = playStoreUrl;
+            }, 2000); // Tunggu 2 detik
+        } else {
+            document.body.innerHTML = '<h1>Kode Undangan Tidak Ditemukan.</h1>';
+        }
+    </script>
+
+</body>
+</html>
